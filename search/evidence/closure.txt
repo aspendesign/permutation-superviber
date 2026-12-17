@@ -1,0 +1,5 @@
+width 200 stride 32 covers 17542 unique 855
+problems 855 nodes 6375774901
+unique outputs per problem [(1, 820), (2, 31), (5, 4)]
+degrees [(2, 8), (5, 40), (8, 50)]
+directed adjacencies 616 components [4, 4, 10, 10, 10, 10, 25, 25]

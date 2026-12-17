@@ -1,0 +1,24 @@
+Permutation superviber, research note III, 17 December 2026
+
+The new code, interval analysis and draft were developed with OpenAI
+ChatGPT at Ava's request. The project license is Apache-2.0. The
+following data retain their source terms and attribution.
+
+Superpermutation Almanac data under CC BY 4.0
+https://creativecommons.org/licenses/by/4.0/
+https://superpermutations.com/w/W-0021  Andrei Teodorescu
+https://superpermutations.com/w/W-0080  Jay Pantone
+https://superpermutations.com/w/W-0270  William Echols
+https://superpermutations.com/w/W-0381  Marin Kisic
+Data have been decoded, normalized, compressed, grouped, and annotated
+with local intervals and variant strings. New choices of local spellings
+appear in generated examples. No endorsement is implied.
+
+Jakub Halfar's catalogue, group labels and six-symbol list
+https://github.com/jhalfar/superpermutations/tree/507371d10375cd0906c3b0c0033f22a81136dd7b
+See data/halfar-NOTICE and the upstream license. The classes7.tsv
+extract retains only the 98 seven-symbol rows. Credit for these classes
+goes to Andrei Teodorescu, Theo H. and Jakub Halfar. Reconstructed
+representatives can differ by orientation and relabeling. The optional
+six-symbol file is the unchanged decompressed upstream word list.
+The six-symbol minimum and enumeration are prior work.

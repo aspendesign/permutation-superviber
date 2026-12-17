@@ -1,6 +1,29 @@
 # permutation superviber
 
-Two research notes on ordinary superpermutations and an exact extremal problem for group walks. Each permutation must occur as a contiguous substring.
+Three research notes on ordinary superpermutations and an exact extremal problem for group walks. Each permutation must occur as a contiguous substring.
+
+## Note III · Exact local replacements and verifiable strings
+
+[Eight-page preprint](Superpermutation-Switches.pdf) · [Typesetting source](Superpermutation-Switches.typ) · [Generator, CPU and GPU searches, verification instructions](search/) · [Reproduction logs](search/evidence/)
+
+For each of the 98 catalogued seven-symbol classes of length 5,905, replacing any interval of up to **300 letters** by a shorter string destroys coverage. At equal length, changes spanning up to 200 letters give precisely 308 edges across eight connected components. The first possible nontrivial change spans 83 letters.
+
+For every n ≥ 5, a specified local covering problem has minimum length 2n²+n+3 and exactly five optimal spellings. Applying independent replacements to existing short words gives the following counts, even up to reversal and symbol renaming.
+
+| Symbols | Length | Classes constructed | Repeat-free classes in this family |
+| ---: | ---: | ---: | ---: |
+| 7 | 5,905 | 98 | 18 |
+| 8 | 46,173 | 5²⁴ × 2⁸ | 2²⁴ |
+| 9 | 408,689 | 5¹⁷⁸ × 2²¹ | 2¹⁷⁸ |
+| 10 | 4,034,853 | 5¹¹⁷² | 2¹¹⁷² |
+
+These lengths and the seven-symbol catalogue are prior work. The counts give lower bounds at fixed lengths. Global minimality remains open for n = 7–10. See [data credits](search/NOTICE). Note III uses written proofs and reproducible finite searches. The Lean results below concern notes I and II.
+
+```sh
+cd search
+python3 families.py 10 --repeats 1000 --out ten.txt
+python3 audit.py ten.txt
+```
 
 ## Note II · Sharp group bound
 

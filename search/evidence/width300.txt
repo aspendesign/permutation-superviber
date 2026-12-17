@@ -1,0 +1,2 @@
+width 300 stride 24 covers 22932 unique 780
+problems 780 nodes 251351082374

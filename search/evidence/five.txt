@@ -1,0 +1,9 @@
+n 5 length 58 support 42 spellings 5 nodes 11156 paths 10 reverse nodes=10811 paths=10
+n 6 length 81 support 62 spellings 5 nodes 12748 paths 10 reverse nodes=12748 paths=10
+n 7 length 108 support 86 spellings 5 nodes 19686 paths 10 reverse nodes=19686 paths=10
+n 8 length 139 support 114 spellings 5 nodes 29848 paths 10 reverse nodes=29848 paths=10
+n 9 length 174 support 146 spellings 5 nodes 43597 paths 10 reverse nodes=43597 paths=10
+n 10 length 213 support 182 spellings 5 nodes 61715 paths 10 reverse nodes=61715 paths=10
+n 11 length 256 support 222 spellings 5 nodes 85064 paths 10 reverse nodes=85064 paths=10
+n 12 length 303 support 266 spellings 5 nodes 114586 paths 10 reverse nodes=114586 paths=10
+Explicit constructions also checked for n=13 through 50.

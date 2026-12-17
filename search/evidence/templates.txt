@@ -1,0 +1,12 @@
+A five 2 two 0 reversal check direct
+B five 2 two 0 reversal check direct
+C five 1 two 1 reversal check direct
+D five 1 two 1 reversal check direct
+E five 1 two 1 reversal check direct
+F five 1 two 1 reversal check direct
+G five 0 two 2 reversal check direct
+H five 0 two 2 reversal check direct
+W-0080 five 24 two 8 reversal check 2316
+W-0270 five 178 two 21 reversal check 47
+W-0381 five 1172 two 0 reversal check 37691
+All selected checks passed.
