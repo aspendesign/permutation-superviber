@@ -1,4 +1,6 @@
-# A stronger superpermutation lower bound for 3m + 1 symbols
+# permutation superviber
+
+A stronger superpermutation lower bound for 3m + 1 symbols.
 
 **Research preprint · 16 December 2026.** The main theorem is for ordinary superpermutations with contiguous occurrences. Read [the seven-page proof](Superpermutation-Bound.pdf) or [the Lean statement](AlmanacSolution.lean). [The paper source](Superpermutation-Bound.typ) is included.
 
