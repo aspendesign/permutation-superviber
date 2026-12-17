@@ -1,7 +1,9 @@
 2026-12-16 extension for n = 3m + 1, m >= 6
 
-The new material consists of the Flank modules, revised entry point and
-Lake targets, checks and paper. Developed with OpenAI ChatGPT at Ava's
+The new material consists of the Flank, Return and Window modules,
+revised entry point and Lake targets, checks and two papers. Note II
+uses the normalization and transfer of the earlier developments and
+adapts the counting argument of note I. Developed with OpenAI ChatGPT at Ava's
 request. The changes to the proof adapt several parts of the upstream
 work, identified in the corresponding files and in README.md.
 The inherited NOTICE below refers to the preceding development.

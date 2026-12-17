@@ -1,0 +1,15 @@
+ℹ [3300/3307] Replayed FlankBound
+info: FlankBound.lean:167:0: 'Flank.word_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3301/3307] Replayed ReturnDescent
+info: ReturnDescent.lean:174:0: 'Descent.walk' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3302/3307] Replayed ReturnCore
+info: ReturnCore.lean:128:0: 'Descent.actual_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3303/3307] Replayed ReturnGroup
+info: ReturnGroup.lean:119:0: 'Descent.group_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3305/3307] Replayed ReturnBound
+info: ReturnBound.lean:188:0: 'Descent.word_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3306/3307] Built Window (3.6s)
+info: Window.lean:138:0: 'Descent.window' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3307/3307] Built WindowBound (3.6s)
+info: WindowBound.lean:134:0: 'Descent.window_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (3307 jobs).

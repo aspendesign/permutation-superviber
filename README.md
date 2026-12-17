@@ -1,6 +1,29 @@
 # permutation superviber
 
-A stronger superpermutation lower bound for 3m + 1 symbols.
+Two research notes on ordinary superpermutations and an exact extremal problem for group walks. Each permutation must occur as a contiguous substring.
+
+## Note II · Sharp group bound
+
+Read [the five-page proof](Superpermutation-Descent.pdf), [its source](Superpermutation-Descent.typ), [the group theorem](Window.lean) and [the word theorem](WindowBound.lean). For m ≥ 6 except m = 7, put s = 3m and n = s + 1. With L from note I, the refined bound satisfies
+
+    S(n) ≥ L★(n) ≥ L(n) + ceil(s! / (r R² s⁶)) ≥ L(n) + ceil(64 s! / s¹²).
+
+The 23-position table on page 4 gives r. Keep note I at n = 22.
+
+| Symbols | Refined lower bound | Additional gain over note I |
+| ---: | ---: | ---: |
+| 19 | 128,405,663,872,118,245 | 3,399 |
+| 25 | 16,157,609,068,779,159,060,331,688 | 19,178,162,492 |
+| 28 | 316,181,706,933,664,775,314,617,207,782 | 31,139,642,519,828 |
+
+An exact auxiliary result holds in every group with Xʳ = Yᑫ = 1 for r,q ≥ 3. Use steps XˣYʸ with integers x ≥ 1 and y ≥ 2(x−1), allowing no identity product on a nonempty interval of whole steps. For fixed V = ∑y, the largest possible ∑x over all such groups and walks is **r(V+1) − max(1, ceil(V/(q−1)))**. Finite permutation actions attain it. Attainment for the group problem leaves the ordinary superpermutation minimum open.
+
+Lean proves the integer inequality in `Descent.window` and the word bound in `Descent.window_lower`. The paper proves the attainability, cycle table and rounded gain by hand. The Return modules preserve an intermediate continued-fraction argument valid at every finite depth. The matching depths in [the examples](verification/descent-examples.csv) refer to its limit, a separate column from the sharper window formula. The exact limit calculator uses the positive large root of α = r − 1/(R − 1/α). Starting from r and R the two alternating iterates decrease and stay above r−1 and R−1, so they converge to that solution.
+
+Run `python3 continued.py 500` for the 494 applicable sizes through m = 500, `python3 continued.py --n 19` for one size and `python3 sharp_examples.py` for 5,184 finite group witnesses. The first 24 sizes include explicit finite-depth matches to the rounded limit. After `lake build`, run `bash check-return.sh` to export the new results and their dependencies, check them in NanoDa, and replay them in a fresh Lean kernel. See [the combined audit log](verification/descent-replay.log).
+
+## Note I · Three exclusions
+
 
 **Research preprint · 16 December 2026.** The main theorem is for ordinary superpermutations with contiguous occurrences. Read [the seven-page proof](Superpermutation-Bound.pdf) or [the Lean statement](AlmanacSolution.lean). [The paper source](Superpermutation-Bound.typ) is included.
 
@@ -57,6 +80,6 @@ The toolchain used for the recorded run was Lean commit `eb6cafb7290e8bd5f293752
 
 ## Evidence and provenance
 
-The `verification/` directory includes the Lean statement and axiom audit, kernel and NanoDa output, CPU check results, and the inherited provenance table. `SHA256SUMS` records every other file in the initial release. Run `sha256sum -c SHA256SUMS` from this directory to verify the listed files.
+The `verification/` directory includes the Lean statement and axiom audit, kernel and NanoDa output, CPU check results, and the inherited provenance table. `SHA256SUMS` records every other tracked file. Run `sha256sum -c SHA256SUMS` from this directory to verify the listed files.
 
-The upstream project is [Bruno Bucciotti, Haruhi_problem, revision d02b43b](https://github.com/Whov/Haruhi_problem/tree/d02b43bac4d60f4e546e176a00d728bef137ea7a), as checked for Almanac entry 65. It builds on work by Jaehun Jung, Jay Pantone, Jakub Halfar and contributors. All 192 files under `source/` are unchanged. See `NOTICE`, `LICENSE`, `licenses/` and `verification/source-provenance.tsv`. This package changes the entry point and Lake targets and adds the Flank modules, audit scripts, tests, and note. The displayed upstream attribution refers to the earlier work. The new argument and draft were developed with OpenAI ChatGPT at Ava’s request. This is an independent research preprint. It has not been submitted to or reviewed by the Superpermutation Almanac.
+The upstream project is [Bruno Bucciotti, Haruhi_problem, revision d02b43b](https://github.com/Whov/Haruhi_problem/tree/d02b43bac4d60f4e546e176a00d728bef137ea7a), as checked for Almanac entry 65. It builds on work by Jaehun Jung, Jay Pantone, Jakub Halfar and contributors. All 192 files under `source/` are unchanged. See `NOTICE`, `LICENSE`, `licenses/` and `verification/source-provenance.tsv`. This package changes the entry point and Lake targets and adds the Flank, Return and Window modules, audit scripts, tests and notes. The displayed upstream attribution refers to the earlier work. The new argument and draft were developed with OpenAI ChatGPT at Ava’s request. This is an independent research preprint. It has not been submitted to or reviewed by the Superpermutation Almanac.

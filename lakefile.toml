@@ -1,6 +1,6 @@
 name = "general_superpermutation_lower"
 version = "0.1.0"
-defaultTargets = ["AlmanacSolution"]
+defaultTargets = ["AlmanacSolution","WindowBound"]
 
 [[require]]
 name = "mathlib"
@@ -22,3 +22,7 @@ name = "AlmanacSolution"
 [[lean_lib]]
 name = "Flank"
 roots = ["FlankCoordinates","FlankGeometry","FlankCount","FlankLedger","FlankBound","FlankCompare","FlankExamples","FlankResult"]
+
+[[lean_lib]]
+name = "Descent"
+roots = ["ReturnDescent","ReturnCore","ReturnGroup","ReturnLedger","ReturnBound","Window","WindowBound"]
