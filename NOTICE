@@ -1,0 +1,34 @@
+2026-12-16 extension for n = 3m + 1, m >= 6
+
+The new material consists of the Flank modules, revised entry point and
+Lake targets, checks and paper. Developed with OpenAI ChatGPT at Ava's
+request. The changes to the proof adapt several parts of the upstream
+work, identified in the corresponding files and in README.md.
+The inherited NOTICE below refers to the preceding development.
+The source modules and upstream notices are preserved without changes.
+
+---------------------- Upstream NOTICE ----------------------
+
+A stronger general lower bound for superpermutations
+Author of the extension: Bruno Bucciotti.
+
+This project extends Jaehun Jung's alternating-chain lower bound (Almanac
+bound 55); it incorporates part of his Lean formalization at
+https://github.com/aistaralchemist-cyber/superpermutation-bounds-2026
+commit 29b4ac619862ccf9c5a15dacfbb8ed80ba6a25b2.
+Jung's original NOTICE is preserved verbatim in licenses/jung-NOTICE.
+The original copyright, license and attribution notices are retained.
+
+The inherited source includes Jay Pantone's chain-return and transfer
+theorems (Almanac bound 34), and material credited by Jung's upstream
+inventory to Jakub Halfar's Almanac project and its contributors. See
+licenses/pantone-NOTICE and licenses/halfar-NOTICE for the upstream
+project and contributor details. verification/source-provenance.tsv
+identifies each included Lean module and the corresponding source.
+
+The new argument excludes additional repeated-permutation patterns and
+derives a stronger piecewise lower bound. The attribution above applies
+to this extension only; no claim is made to authorship or priority for
+the reused theorems or the original formalization. OpenAI's ChatGPT
+assistant developed the additional arguments, Lean formalization and
+draft write-up under Bruno Bucciotti's direction.

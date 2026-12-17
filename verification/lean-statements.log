@@ -1,0 +1,77 @@
+warning: manifest out of date: source kind (git/path) of dependency 'mathlib' changed; use `lake update mathlib` to update it
+def Flank.lower : ℕ → ℕ :=
+fun m =>
+  have R := GeneralAlt.publicReturn m;
+  SuperpermutationLowerBound.ChainReturns.bound (3 * m + 1)
+    (Flank.interceptPrice (2 * m - 1) (Flank.width R) (Flank.creditSize R)) (Flank.slope (2 * m - 1) (Flank.width R))
+def Flank.width : ℕ → ℕ :=
+fun R => 2 * R - 1 - Flank.creditSize R
+def Flank.creditSize : ℕ → ℕ :=
+fun R => if 11 ≤ R then 6 else 3
+def Flank.interceptPrice : ℕ → ℕ → ℕ → ℚ :=
+fun b D K => ↑b + 3 / 2 + (1 + 2 * ↑K) / (2 * ↑D)
+def Flank.slope : ℕ → ℕ → ℚ :=
+fun b D => 2 * ↑b - 1 - 1 / ↑D
+def SuperpermutationLowerBound.ChainReturns.bound : ℕ → ℚ → ℚ → ℕ :=
+fun K p t =>
+  have n := K - 1;
+  K + (K + 1) * n.factorial - 3 +
+    ⌈(SuperpermutationLowerBound.ChainReturns.lam n t * ↑n.factorial -
+          SuperpermutationLowerBound.ChainReturns.intercept n p t) /
+        (↑n * SuperpermutationLowerBound.ChainReturns.lam n t - 2 * t)⌉₊
+def SuperpermutationBounds.ChainReturns.returnZero : ℕ → ℕ :=
+fun n =>
+  if n % 7 = 0 then 2 * n / 7
+  else SuperpermutationBounds.ChainReturns.inverseSeven n * (n - SuperpermutationBounds.ChainReturns.inverseSeven n)
+def Almanac.IsSuperpermutation : (n : ℕ) → Almanac.Word n → Prop :=
+fun n w => ∀ (p : Almanac.Word n), List.Nodup p → List.length p = n → p <:+: w
+Flank.word_lower (m : ℕ) (hm : 6 ≤ m) (w : Almanac.Word (3 * m + 1)) (hw : Almanac.IsSuperpermutation (3 * m + 1) w) :
+  Flank.lower m ≤ List.length w
+Flank.scaled_improvement (m r : ℕ) (hm : 6 ≤ m) (hr : 2 ≤ r) :
+  have R := GeneralAlt.publicReturn m;
+  have b := 2 * m - 1;
+  ↑(SuperpermutationLowerBound.ChainReturns.bound (3 * m + 1) (PaidMotif.priceP b R r) (PaidMotif.priceT b R r)) +
+      ↑(3 * m).factorial / (↑R ^ 2 * ↑(3 * m) ^ 6) ≤
+    ↑(Flank.lower m)
+Flank.improvement (m r : ℕ) (hm : 6 ≤ m) (hr : 2 ≤ r) :
+  have R := GeneralAlt.publicReturn m;
+  have b := 2 * m - 1;
+  ↑(SuperpermutationLowerBound.ChainReturns.bound (3 * m + 1) (PaidMotif.priceP b R r) (PaidMotif.priceT b R r)) +
+      16 * ↑(3 * m).factorial / ↑(3 * m) ^ 10 ≤
+    ↑(Flank.lower m)
+Flank.minimum19 (w : Almanac.Word 19) (hw : Almanac.IsSuperpermutation 19 w) : 128405663872114846 ≤ List.length w
+Flank.minimum22 (w : Almanac.Word 22) (hw : Almanac.IsSuperpermutation 22 w) : 1177536880740074185137 ≤ List.length w
+Flank.minimum25 (w : Almanac.Word 25) (hw : Almanac.IsSuperpermutation 25 w) :
+  16157609068779139882169196 ≤ List.length w
+Flank.minimum28 (w : Almanac.Word 28) (hw : Almanac.IsSuperpermutation 28 w) :
+  316181706933664744174974687954 ≤ List.length w
+'Flank.word_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Flank.scaled_improvement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Flank.improvement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Flank.minimum19' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Flank.minimum22' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Flank.minimum25' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Flank.minimum28' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Flank.allSizes : ℕ → ℕ :=
+fun n =>
+  if 19 ≤ n ∧ n % 3 = 1 then Flank.lower (n / 3)
+  else if 13 ≤ n then GeneralThree.secondBound n else GeneralAlt.publishedBaseline n
+Flank.all_words (n : ℕ) (w : Almanac.Word n) (hw : Almanac.IsSuperpermutation n w) : Flank.allSizes n ≤ List.length w
+Flank.versus65 (m : ℕ) (hm : 6 ≤ m) :
+  ↑(GeneralThree.secondBound (3 * m + 1)) + ↑(3 * m).factorial / (↑(GeneralAlt.publicReturn m) ^ 2 * ↑(3 * m) ^ 6) ≤
+    ↑(Flank.allSizes (3 * m + 1))
+Flank.strict65 (m : ℕ) (hm : 6 ≤ m) : GeneralThree.secondBound (3 * m + 1) < Flank.allSizes (3 * m + 1)
+'Flank.all_words' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Flank.versus65' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Flank.strict65' depends on axioms: [propext, Classical.choice, Quot.sound]
+AlmanacSubmission.strengthened_lower (n : ℕ) (w : Almanac.Word n) (hw : Almanac.IsSuperpermutation n w) :
+  Flank.allSizes n ≤ List.length w
+AlmanacSubmission.quantitative (m : ℕ) (hm : 6 ≤ m) (w : Almanac.Word (3 * m + 1))
+  (hw : Almanac.IsSuperpermutation (3 * m + 1) w) :
+  GeneralThree.secondBound (3 * m + 1) + ⌈↑(3 * m).factorial / (↑(GeneralAlt.publicReturn m) ^ 2 * ↑(3 * m) ^ 6)⌉₊ ≤
+    List.length w
+AlmanacSubmission.uniform_gain (m : ℕ) (hm : 6 ≤ m) :
+  GeneralThree.secondBound (3 * m + 1) + ⌈16 * ↑(3 * m).factorial / ↑(3 * m) ^ 10⌉₊ ≤ Flank.allSizes (3 * m + 1)
+'AlmanacSubmission.strengthened_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlmanacSubmission.quantitative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlmanacSubmission.uniform_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
